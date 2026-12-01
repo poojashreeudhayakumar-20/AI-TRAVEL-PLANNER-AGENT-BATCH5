@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Planner Agency - Batch 5</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #1a5276;
+            margin-bottom: 5px;
+        }
+        .badge {
+            text-align: center;
+            color: #566573;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .problem-solution {
+            background-color: #f8f9f9;
+            border-left: 4px solid #2980b9;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 22px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #154360;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #eafaf1;
+            border: 1px solid #a9dfbf;
+            border-radius: 8px;
+            display: none;
+        }
+        .result-box h3 {
+            margin-top: 0;
+            color: #196f3d;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #eaecee;
+            font-size: 14px;
+            text-align: center;
+            color: #566573;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Travel Planner Agency</h1>
+    <div class="badge">Technical Training Project — Batch 5</div>
+
+    <div class="problem-solution">
+        <strong>Problem:</strong> Planning a trip requires searching destinations, calculating budget, and preparing itinerary.<br>
+        <strong>Solution:</strong> An AI Travel Agency that creates a complete travel plan based on user requirements.
+    </div>
+
+    <label for="interest">1. Search Destination by Preference:</label>
+    <select id="interest">
+        <option value="Ooty & Coonoor (Hill Station)">Hill Station & Nature (Ooty & Coonoor)</option>
+        <option value="Pondicherry (Beach & Heritage)">Beach & Relaxing (Pondicherry)</option>
+        <option value="Madurai & Rameswaram (Temple & Culture)">Cultural & Temple Tour (Madurai & Rameswaram)</option>
+        <option value="Kodaikanal (Mountains & Lakes)">Lakes & Mist Mountains (Kodaikanal)</option>
+    </select>
+
+    <label for="days">2. Trip Duration (Number of Days):</label>
+    <input type="number" id="days" min="1" max="10" value="3">
+
+    <label for="travelers">3. Number of Travelers:</label>
+    <input type="number" id="travelers" min="1" max="20" value="2">
+
+    <label for="budget">4. Budget Category:</label>
+    <select id="budget">
+        <option value="1500">Budget Friendly (₹1,500 per person / day)</option>
+        <option value="3000">Standard Comfort (₹3,000 per person / day)</option>
+        <option value="5500">Premium Stay (₹5,500 per person / day)</option>
+    </select>
+
+    <button onclick="createTravelPlan()">Generate Complete Travel Plan</button>
+
+    <div class="result-box" id="planOutput"></div>
+
+    <div class="footer">
+        <strong>Team Members (Batch 5):</strong><br>
+        Pooja Shree • Sajina • Swetha • Shalini • Yazhini • Raghav pranesh
+    </div>
+</div>
+
+<script>
+    function createTravelPlan() {
+        const destination = document.getElementById("interest").value;
+        const days = parseInt(document.getElementById("days").value);
+        const travelers = parseInt(document.getElementById("travelers").value);
+        const perDayCost = parseInt(document.getElementById("budget").value);
+
+        if (isNaN(days) || days < 1 || isNaN(travelers) || travelers < 1) {
+            alert("Please enter valid days and number of travelers.");
+            return;
+        }
+
+        const totalBudget = days * travelers * perDayCost;
+        const stayCost = Math.round(totalBudget * 0.45);
+        const foodTravelCost = Math.round(totalBudget * 0.35);
+        const activityCost = totalBudget - stayCost - foodTravelCost;
+
+        let html = `<h3>Complete AI Travel Plan</h3>`;
+        html += `<p><strong>Recommended Destination:</strong> ${destination}</p>`;
+        html += `<p><strong>Trip Summary:</strong> ${days} Days for ${travelers} Person(s)</p>`;
+        
+        html += `<h4>Estimated Budget Breakdown (Total: ₹${totalBudget.toLocaleString()})</h4>`;
+        html += `<ul>
+                    <li>Accommodation & Stay: ₹${stayCost.toLocaleString()}</li>
+                    <li>Local Transport & Food: ₹${foodTravelCost.toLocaleString()}</li>
+                    <li>Sightseeing & Entry Tickets: ₹${activityCost.toLocaleString()}</li>
+                 </ul>`;
+
+        html += `<h4>Day-by-Day Travel Itinerary</h4><ul>`;
+        for (let day = 1; day <= days; day++) {
+            if (day === 1) {
+                html += `<li><strong>Day 1:</strong> Arrival at ${destination}, hotel check-in, and evening local sightseeing.</li>`;
+            } else if (day === days) {
+                html += `<li><strong>Day ${day}:</strong> Morning visit to popular viewpoints, local shopping, and return journey.</li>`;
+            } else {
+                html += `<li><strong>Day ${day}:</strong> Full-day guided tour covering major tourist attractions and local food spots in ${destination}.</li>`;
+            }
+        }
+        html += `</ul>`;
+
+        const output = document.getElementById("planOutput");
+        output.innerHTML = html;
+        output.style.display = "block";
+    }
+</script>
+
+</body>
+</html
